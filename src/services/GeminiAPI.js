@@ -12,7 +12,16 @@ const geminiAPI = axios.create({
   },
 });
 
+const greetings = ['hi', 'hello', 'hey', 'good morning', 'good afternoon', 'good evening'];
+
 export const sendMessageToGemini = async (userMessage, contextText) => {
+  // 1️⃣ Check if userMessage contains a greeting
+  const messageLower = userMessage.toLowerCase();
+  if (greetings.some(greet => messageLower.includes(greet))) {
+    return 'Hello! 👋 How can I assist you today?';
+  }
+
+  // 2️⃣ Otherwise, send to Gemini API
   const prompt = `
   You are a helpful assistant. Use only the context below to answer based on the topic, keyword, or question provided. 
   Even if the input is a single word, try to match it to any relevant information in the context.
